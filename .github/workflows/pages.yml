@@ -20,14 +20,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Extract project archive
-        run: unzip -o storm-fishers-source.zip -d .
+        run: unzip -oq storm-fishers-source.zip -d .
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
       - run: npm ci
       - run: npm run build
-      # превʼю експериментальних гілок: /preview/<гілка>/ (якщо гілка є)
       - name: Build branch previews
         run: |
           for b in clouds-sot; do
